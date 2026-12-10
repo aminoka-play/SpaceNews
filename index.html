@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceNews — агрегатор новостей и блогов</title>
+  <meta name="description" content="Агрегатор космических новостей и блогов на Spaceflight News API">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#" aria-label="SpaceNews">
+        <span class="logo__icon">🚀</span>
+        <span class="logo__text">Space<b>News</b></span>
+      </a>
+
+      <nav class="tabs" aria-label="Тип контента">
+        <button class="tab is-active" data-type="articles">Новости</button>
+        <button class="tab" data-type="blogs">Блоги</button>
+        <button class="tab" data-type="saved">Избранное <span class="badge" id="savedCount">0</span></button>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+        <button class="icon-btn burger" id="burgerBtn" aria-label="Открыть фильтры">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+
+    <!-- Боковая панель фильтров -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__head">
+        <h2>Фильтры</h2>
+        <button class="icon-btn sidebar__close" id="closeSidebar" aria-label="Закрыть">✕</button>
+      </div>
+
+      <label class="field">
+        <span>Поиск</span>
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="Например: SpaceX, Mars, NASA…" autocomplete="off">
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Источник</span>
+        <select id="sourceSelect">
+          <option value="">Все источники</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Сортировка</span>
+        <select id="sortSelect">
+          <option value="-published_at">Сначала новые</option>
+          <option value="published_at">Сначала старые</option>
+        </select>
+      </label>
+
+      <div class="field">
+        <span>Популярные темы</span>
+        <div class="chips" id="chips">
+          <button class="chip" data-q="SpaceX">SpaceX</button>
+          <button class="chip" data-q="NASA">NASA</button>
+          <button class="chip" data-q="Mars">Mars</button>
+          <button class="chip" data-q="Moon">Moon</button>
+          <button class="chip" data-q="Starship">Starship</button>
+          <button class="chip" data-q="Satellite">Satellite</button>
+        </div>
+      </div>
+
+      <button class="btn btn--ghost" id="resetBtn">Сбросить фильтры</button>
+    </aside>
+
+    <!-- Лента -->
+    <section class="feed">
+      <div class="feed__top">
+        <h1 id="feedTitle">Последние новости</h1>
+        <span class="feed__count" id="feedCount"></span>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="state" id="state" hidden></div>
+
+      <div class="more">
+        <button class="btn" id="loadMoreBtn" hidden>Загрузить ещё</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Окно просмотра статьи -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true">
+      <button class="icon-btn modal__close" id="modalClose" aria-label="Закрыть">✕</button>
+      <img class="modal__img" id="modalImg" alt="">
+      <div class="modal__body">
+        <div class="meta" id="modalMeta"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <div class="modal__actions">
+          <a class="btn" id="modalLink" target="_blank" rel="noopener">Читать полностью ↗</a>
+          <button class="btn btn--ghost" id="modalSave">☆ В избранное</button>
+          <button class="btn btn--ghost" id="modalCopy">🔗 Копировать ссылку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container">
+      Данные: <a href="https://api.spaceflightnewsapi.net/v4/docs/" target="_blank" rel="noopener">Spaceflight News API</a>
+      · Итоговый проект
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
